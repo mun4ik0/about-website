@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="../static/css/style.css" />
+    <title>{{ t['page_title'] }}</title>
+  </head>
+  <body>
+        <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">{{ t['nav_home'] }}</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">{{ t['nav_about'] }}</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">{{ t['nav_skills'] }}</a>
+          </li>
+        </ul>
+        <a class="lang-btn" href="?lang={{ 'en' if lang == 'ru' else 'ru' }}">
+          {{ 'EN' if lang == 'ru' else 'RU' }}
+        </a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Секция превью -->
+      <section class="main__home home" id="home">
+        <h1 class="home__title">{{ t['home_title'] }}</h1>
+        <p class="home__subtitle">{{ t['home_subtitle'] }}</p>
+      </section>
+      <!-- Секция с рассказом о себе -->
+      <section class="main__about about" id="about">
+        <h2 class="about__title">{{ t['about_title'] }}</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            {{ t['about_text'] }}
+          </p>
+          <img
+            class="info-block__img"
+            src="../static/img/profile.png"
+            alt="me"
+            width="250"
+            height="250"
+          />
+        </div>
+      </section>
+      <!-- Секция со скиллами -->
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">{{ t['skills_title'] }}</h2>
+        <form action="/" method="POST">
+          <ul class="skills__list skills-list">
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/python.png"
+                alt="python"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">{{ t['skills_python'] }}</span>
+              <a href="https://github.com" class="skill__button" id="python_btn" target="_blank" rel="noopener noreferrer">{{ t['skills_btn_show'] }}</a>
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/c++.png"
+                alt="discord"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">{{ t['skills_cpp'] }}</span>
+              <input class="skill__button" type="submit" name="button_discord" value="{{ t['skills_btn_show'] }}">
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/html.png"
+                alt="html"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">{{ t['skills_web'] }}</span>
+              <a href="https://github.com" class="skill__button" target="_blank" rel="noopener noreferrer">{{ t['skills_btn_show'] }}</a>
+            </li>
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="../static/img/db.webp"
+                alt="SQL"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">{{ t['skills_git'] }}</span>
+              <input class="skill__button" type="submit" name="button_db" value="{{ t['skills_btn_show'] }}">
+            </li>
+          </ul>
+        </form>
+        <div class="skills__project project" id="project">
+          <img class="project__img" src="../static/img/python-project.png" alt="project" width="500">
+          <a class="project__link" href="https://github.com/mun4ik0" target="_blank" rel="noopener noreferrer">{{ t['skills_btn_github'] }}</a>
+        </div>
+      </section>
+      <!-- Секция с формой обратной связи -->
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">{{ t['feedback_title'] }}</h2>
+        <form action="" method="POST" class="feedback__form form">
+          <label for="email">
+            <input type="email" class="form__input" name="email" id="email" placeholder="{{ t['feedback_email_placeholder'] }}" required>
+          </label>
+          <label for="text">
+            <textarea name="text" class="form__input" id="text" cols="70" rows="10" required placeholder="{{ t['feedback_comment_placeholder'] }}"></textarea>
+          </label>
+          <button class="form__button" type="submit">{{ t['feedback_submit_btn'] }}</button>
+        </form>
+      </section>
+    </main>
+    <!-- Подвал для ссылок на соц-сети -->
+    <footer>
+
+    </footer>
+  </body>
+</html>
